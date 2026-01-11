@@ -1,0 +1,152 @@
+#include <stdio.h>
+#include <string.h>
+#include <time.h>
+#include <stdlib.h>
+
+int main() {
+    char input[100];
+    char userName[50] = "";  // store user's name
+
+    // Seed random number generator once
+    srand(time(NULL));
+
+    // Initial banner
+    printf("========================================\n");
+    printf("        SIMPLE C CHATBOT PROJECT        \n");
+    printf("========================================\n");
+    printf("Chatbot: Hello! I am your assistant.\n");
+    printf("Type 'bye' anytime to exit.\n\n");
+
+    while (1) {
+        printf("You: ");
+        fgets(input, sizeof(input), stdin);
+        input[strcspn(input, "\n")] = '\0';   // remove newline
+
+        // Convert to lowercase using strlwr
+        strlwr(input);
+
+        // Exit condition
+        if (strcmp(input, "bye") == 0) {
+            printf("Chatbot: Goodbye! Have a nice day.\n");
+            break;
+        }
+
+        // 1. Greetings
+        if (strstr(input, "hi") || strstr(input, "hello") || strstr(input, "hey")) {
+            printf("Chatbot: Hello! How can I help you today?\n");
+        }
+        else if (strstr(input, "how are you")) {
+            printf("Chatbot: I'm just a C program, but I am doing great!\n");
+        }
+        else if (strstr(input, "good morning")) {
+            printf("Chatbot: Good Morning! How can I help you today?\n");
+        }
+        else if (strstr(input, "good afternoon")) {
+            printf("Chatbot: Good Afternoon! How can I help you today?\n");
+        }
+
+        // 2. Personal info
+        else if (strstr(input, "age")) {
+            printf("Chatbot: I was born the moment you compiled me!\n");
+        }
+
+        // 3. Name memory feature
+        else if (strstr(input, "my name is")) {
+            strcpy(userName, input + 11); // store after "my name is"
+            printf("Chatbot: Nice to meet you, %s!\n", userName);
+        }
+        else if (strstr(input, "who am i")) {
+            if (strlen(userName) > 0)
+                printf("Chatbot: You told me your name is %s.\n", userName);
+            else
+                printf("Chatbot: I don't know yet. Tell me your name using 'my name is ...'\n");
+        }
+
+        // 4. Functional features
+        else if (strstr(input, "time") || strstr(input, "date")) {
+            time_t now;
+            time(&now);
+            printf("Chatbot: Current date and time: %s", ctime(&now));
+        }
+
+        // 5. Fun extras
+        else if (strstr(input, "joke")) {
+            const char *jokes[] = {
+                "Why do programmers prefer dark mode? Because light attracts bugs!",
+                "Why was the computer cold? It left its Windows open!",
+                "Why did the C programmer quit his job? Because he didn’t get arrays!",
+                "Why do Java developers wear glasses? Because they don’t see sharp!",
+                "Why was the math book sad? Because it had too many problems!"
+            };
+            int totalJokes = sizeof(jokes) / sizeof(jokes[0]);
+            int choice = rand() % totalJokes;
+            printf("Chatbot: %s\n", jokes[choice]);
+        }
+        else if (strstr(input, "riddle")) {
+            const char *riddles[] = {
+                "What has keys but can't open locks? Answer: A piano.",
+                "What runs but never walks? Answer: Water.",
+                "What has hands but can't clap? Answer: A clock."
+            };
+            int totalRiddles = sizeof(riddles) / sizeof(riddles[0]);
+            int choice = rand() % totalRiddles;
+            printf("Chatbot: %s\n", riddles[choice]);
+        }
+        else if (strstr(input, "calculate")|| strstr(input, "calculator")) {
+            int a, b;
+            char op;
+            printf("Chatbot: Enter expression (e.g., 5 + 3): ");
+            scanf("%f %c %f", &a, &op, &b);
+            getchar(); // consume newline
+            switch (op) {
+                case '+': printf("Chatbot: %f\n", a + b); break;
+                case '-': printf("Chatbot: %f\n", a - b); break;
+                case '*': printf("Chatbot: %f\n", a * b); break;
+                case '/':
+                    if (b != 0) printf("Chatbot: %f\n", a / b);
+                    else printf("Chatbot: Division by zero is not allowed!\n");
+                    break;
+                default: printf("Chatbot: Unknown operator!\n");
+            }
+        }
+        else if (strstr(input, "coin toss") || strstr(input, "flip coin")) {
+            const char *results[] = {"Heads", "Tails"};
+            int choice = rand() % 2;
+            printf("Chatbot: The coin landed on %s!\n", results[choice]);
+        }
+        else if (strstr(input, "thanks")) {
+            printf("Chatbot: You're welcome!\n");
+        }
+        else if (strstr(input, "clear")) {
+            #ifdef _WIN32
+                system("cls");
+            #else
+                system("clear");
+            #endif
+            // Reprint the banner after clearing
+            printf("========================================\n");
+            printf("        SIMPLE C CHATBOT PROJECT        \n");
+            printf("========================================\n");
+            printf("Chatbot: Hello! I am your assistant.\n");
+            printf("Type 'bye' anytime to exit.\n\n");
+        }
+
+        // 7. Help
+        else if (strstr(input, "help")) {
+            printf("Chatbot: Available commands:\n");
+            printf("         hi, hello, how are you, good morning\afternoon\n");
+            printf("         name, age, time, date\n");
+            printf("         my name is <yourname>, who am i\n");
+            printf("         joke, riddle, calculator, coin toss\n");
+            printf("         thanks, clear\n");
+            printf("         bye\n");
+        }
+
+        // 8. Default response
+        else {
+            printf("Chatbot: Sorry, I don't understand that.\n");
+        }
+    }
+
+    return 0;
+}
